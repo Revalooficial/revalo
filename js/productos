@@ -1,0 +1,275 @@
+const REVALO_CATALOGO = [
+  {
+    "id": "lx-50-air-halo-calido",
+    "linea": "lumenex-colgantes",
+    "badge": "LÍNEA LUMENEX AIR",
+    "badgeClase": "bg-warning text-dark",
+    "titulo": "LX-50-AIR-HALO (Luz Cálida + Panal Blanco)",
+    "subtitulo": "Luminaria flotante modular de 50x50x5 cm",
+    "descripcion": "Marco cuadrado negro con difusor hexagonal blanco uniforme y perímetro de luz cálida, ideal para comedores y livings. Edición limitada y exclusiva: últimas 20 unidades disponibles.",
+    "imagenes": [
+      "img/lumenex-air-calido.jpg"
+    ],
+    "especificaciones": [
+      {
+        "clave": "Dimensiones",
+        "valor": "50 x 50 x 5 cm"
+      },
+      {
+        "clave": "Suspensión",
+        "valor": "Tensores de acero inoxidable invisibles"
+      },
+      {
+        "clave": "Interior",
+        "valor": "Grilla hexagonal blanca de alta densidad"
+      },
+      {
+        "clave": "Iluminación",
+        "valor": "Perímetro de luz cálida"
+      },
+      {
+        "clave": "Serie",
+        "valor": "Edición limitada (últimas 20 unidades)"
+      }
+    ],
+    "whatsappTexto": "Hola REVALO, quisiera cotizar la luminaria LUMENEX LX-50-AIR-HALO Luz Cálida + Panal Blanco"
+  },
+  {
+    "id": "lx-50-air-halo-negro",
+    "linea": "lumenex-colgantes",
+    "badge": "LÍNEA LUMENEX AIR",
+    "badgeClase": "bg-warning text-dark",
+    "titulo": "LX-50-AIR-HALO (Panal Negro)",
+    "subtitulo": "Estética arquitectónica de alto contraste",
+    "descripcion": "Marco cuadrado negro, fondo de panel de abejas negro y halo perimetral cálido. Luminaria flotante modular de 50x50x5 cm.",
+    "imagenes": [
+      "img/lumenex-halo-negro.jpg"
+    ],
+    "especificaciones": [
+      {
+        "clave": "Dimensiones",
+        "valor": "50 x 50 x 5 cm"
+      },
+      {
+        "clave": "Suspensión",
+        "valor": "Tensores de acero inoxidable invisibles"
+      },
+      {
+        "clave": "Interior",
+        "valor": "Panel de abejas negro con halo cálido"
+      },
+      {
+        "clave": "Serie",
+        "valor": "Edición limitada (últimas 20 unidades)"
+      }
+    ],
+    "whatsappTexto": "Hola REVALO, quisiera cotizar la luminaria LUMENEX LX-50-AIR-HALO Panal Negro"
+  },
+  {
+    "id": "lx-50-air-frio",
+    "linea": "lumenex-colgantes",
+    "badge": "LÍNEA LUMENEX AIR",
+    "badgeClase": "bg-info text-dark",
+    "titulo": "LX-50-AIR-HALO (Luz Fría 6000K)",
+    "subtitulo": "Máxima claridad lumínica modular",
+    "descripcion": "Marco cuadrado negro con máxima claridad lumínica para espacios de trabajo, cocinas modernas y estudios creativos.",
+    "imagenes": [
+      "img/lumenex-air-frio.jpg"
+    ],
+    "especificaciones": [
+      {
+        "clave": "Dimensiones",
+        "valor": "50 x 50 x 5 cm"
+      },
+      {
+        "clave": "Temperatura",
+        "valor": "Luz fría 6000K"
+      },
+      {
+        "clave": "Suspensión",
+        "valor": "Tensores de acero inoxidable invisibles"
+      }
+    ],
+    "whatsappTexto": "Hola REVALO, quisiera cotizar la luminaria LUMENEX LX-50-AIR-HALO Luz Fría 6000K"
+  },
+  {
+    "id": "lx-50-air-spot",
+    "linea": "lumenex-colgantes",
+    "badge": "LÍNEA INDUSTRIAL",
+    "badgeClase": "bg-danger",
+    "titulo": "LX-50-AIR-SPOT (4 Spots Sectorizados)",
+    "subtitulo": "Iluminación direccional de alto rendimiento",
+    "descripcion": "Diseño robusto con marco negro y 4 spots direccionales integrados de alto rendimiento para oficinas, talleres e industrias.",
+    "imagenes": [
+      "img/lumenex-industrial-spot.jpg",
+      "img/lumenex-3-ambientes.png"
+    ],
+    "especificaciones": [
+      {
+        "clave": "Dimensiones",
+        "valor": "50 x 50 x 5 cm"
+      },
+      {
+        "clave": "Óptica",
+        "valor": "4 spots direccionales integrados"
+      },
+      {
+        "clave": "Aplicación",
+        "valor": "Oficinas, talleres e industrias"
+      }
+    ],
+    "whatsappTexto": "Hola REVALO, quisiera cotizar la luminaria LUMENEX LX-50-AIR-SPOT (4 Spots Sectorizados)"
+  },
+  {
+    "id": "cuadro-luz-infinita",
+    "linea": "lumenex-aura",
+    "badge": "NUEVA OPCIÓN MURAL",
+    "badgeClase": "bg-warning text-dark",
+    "titulo": "Cuadros de Luz Infinita",
+    "subtitulo": "Arte lumínico mural con efecto túnel de profundidad",
+    "descripcion": "Piezas decorativas de pared con efecto túnel de profundidad ilimitada. Combinan un marco perimetral negro satinado de bordes curvos con una grilla hexagonal interna retroiluminada.",
+    "imagenes": [
+      "img/cuadro-luz-infinita.png"
+    ],
+    "especificaciones": [
+      {
+        "clave": "Efecto visual",
+        "valor": "Profundidad abismal con trama tipo panal de abejas"
+      },
+      {
+        "clave": "Temperatura de luz",
+        "valor": "Blanco frío arquitectónico o ámbar cálido ambiental"
+      },
+      {
+        "clave": "Instalación",
+        "valor": "Listo para colgar, ultra liviano, conexión directa a 220V"
+      }
+    ],
+    "whatsappTexto": "Hola REVALO, me interesa el Cuadro de Luz Infinita Lumenex Aura"
+  },
+  {
+    "id": "mesa-luz-abisal-50",
+    "linea": "lumenex-aura",
+    "badge": "LUMENEX AURA",
+    "badgeClase": "bg-warning text-dark",
+    "titulo": "Mesas de Luz Abisal (50x50x37 cm)",
+    "subtitulo": "Mobiliario de luz infinita con polímeros recuperados",
+    "descripcion": "Estructura de polímero técnico negro reciclado de alta resistencia, grilla hexagonal reforzada con espejo de seguridad y laterales con acabado negro.",
+    "imagenes": [],
+    "especificaciones": [
+      {
+        "clave": "Dimensiones",
+        "valor": "50 x 50 x 37 cm"
+      },
+      {
+        "clave": "Estructura",
+        "valor": "Polímero técnico negro reciclado de alta resistencia"
+      },
+      {
+        "clave": "Núcleo óptico",
+        "valor": "Grilla hexagonal reforzada con espejo de seguridad"
+      },
+      {
+        "clave": "Terminación exterior",
+        "valor": "Laterales con acabado negro"
+      },
+      {
+        "clave": "Iluminación",
+        "valor": "Tira LED perimetral envolvente o lámpara LED"
+      }
+    ],
+    "whatsappTexto": "Hola, quisiera consultar por la Mesa de Luz Abisal Lumenex Aura"
+  },
+  {
+    "id": "revalo-magna-set",
+    "linea": "revalo-magna",
+    "badge": "LÍNEA SUSTENTABLE",
+    "badgeClase": "bg-success",
+    "titulo": "REVALO MAGNA — Almacenamiento Modular",
+    "subtitulo": "Recipientes de aluminio reciclado con cierre magnético y soporte mural",
+    "descripcion": "Objetos que se unen a tu espacio. Recipientes modulares de aluminio reciclado con cierre magnético y fijación mediante barra o soporte metálico de pared incluido.",
+    "imagenes": [
+      "img/revalo-magna-banner.png",
+      "img/revalo-magna-bote.png"
+    ],
+    "especificaciones": [
+      {
+        "clave": "Formatos disponibles",
+        "valor": "Yerbero de gran capacidad, azucarera, café y 'Mini' especieros individuales (media lata: orégano, pimienta, albahaca, ají molido, etc.)"
+      },
+      {
+        "clave": "Material",
+        "valor": "Aluminio cepillado de alta durabilidad proveniente de circuitos de recuperación"
+      },
+      {
+        "clave": "Sistema magnético",
+        "valor": "Tapa superior con cierre imantado hermético + barra o soporte metálico de pared incluido"
+      },
+      {
+        "clave": "Aplicaciones",
+        "valor": "Cocina (yerba, café, especias), Taller (tornillos, tuercas), Hogar (clips, algodón, varios), Jardín (semillas, fertilizantes)"
+      }
+    ],
+    "whatsappTexto": "Hola REVALO, quisiera consultar por los recipientes imantados REVALO MAGNA"
+  },
+  {
+    "id": "estanteria-modular-flex",
+    "linea": "repisas-modulares",
+    "badge": "MOBILIARIO MODULAR",
+    "badgeClase": "bg-warning text-dark",
+    "titulo": "Línea Estantería Mural & Sistemas Flex",
+    "subtitulo": "Mobiliario de diseño geométrico y sistemas expansibles",
+    "descripcion": "Mobiliario de diseño geométrico y sistemas expansibles fabricados mediante supra-reciclaje, con reducción extrema de huella de carbono y volumen de transporte.",
+    "imagenes": [
+      "img/estanteria-negra.png"
+    ],
+    "especificaciones": [
+      {
+        "clave": "Diseño geométrico",
+        "valor": "Marcos de polímero texturado negro con fondo de malla plástica con detalles de polígonos y estantes integrados"
+      },
+      {
+        "clave": "Línea Flex Acordionada",
+        "valor": "Estructura plegable de tela plisada con uniones inyectadas recicladas y frentes de madera contrachapada"
+      },
+      {
+        "clave": "Sistema modular",
+        "valor": "Armado en curvas y semicírculos; versión estándar con marcos en 'U' (opción frente en madera terciada)"
+      },
+      {
+        "clave": "Fijación dual",
+        "valor": "Montaje suspendido con cables o soporte tradicional con tarugos"
+      }
+    ],
+    "whatsappTexto": "Hola REVALO, quisiera consultar por las Repisas Modulares"
+  },
+  {
+    "id": "panel-autoportante-vbank",
+    "linea": "sistema-constructivo",
+    "badge": "ECONOMÍA CIRCULAR",
+    "badgeClase": "bg-success",
+    "titulo": "Paneles Autoportantes Modulares (Construcción en Seco)",
+    "subtitulo": "Bastidores industriales recuperados para montaje limpio y rápido",
+    "descripcion": "Revalorización directa de insumos industriales desestimados en una construcción modular en seco, limpia y de rápido montaje.",
+    "imagenes": [],
+    "especificaciones": [
+      {
+        "clave": "Estructura base",
+        "valor": "Bastidores recuperados de filtros industriales V-bank"
+      },
+      {
+        "clave": "Núcleo",
+        "valor": "Estructura en V acanalada para aislamiento y rigidez"
+      },
+      {
+        "clave": "Recubrimiento",
+        "valor": "Tela filtrante retenida de alta densidad"
+      },
+      {
+        "clave": "Unión",
+        "valor": "Ensamble mediante tiranfondos métricos"
+      }
+    ],
+    "whatsappTexto": "Hola, quisiera consultar por el Sistema Constructivo REVALO"
+  }
+];
