@@ -1,0 +1,105 @@
+(function () {
+  const WHATSAPP_NUMERO = "5492342491367";
+  const CLAVE_CARGA = "revalo2026";
+
+  function resolverRutaImg(ruta, basePath) {
+    if (!ruta) return "";
+    if (/^(https?:\/\/|\.\.\/|\.\/|\/)/.test(ruta)) return ruta;
+    return (basePath || "../") + ruta.replace(/^\/+/, "");
+  }
+
+  function urlWhatsApp(texto) {
+    const msg = encodeURIComponent(texto || "Hola REVALO, quisiera consultar por este producto");
+    return `https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`;
+  }
+
+  function renderizarFicha(prod, basePath) {
+    const specsHtml = (prod.especificaciones || [])
+      .map(
+        (s) =>
+          `<li><strong>${s.clave}:</strong> ${s.valor}</li>`
+      )
+      .join("");
+
+    const imgs = Array.isArray(prod.imagenes) ? prod.imagenes.filter(Boolean) : [];
+    const galeriaHtml = imgs.length
+      ? `
+        <div class="d-flex flex-column gap-3 mb-3">
+          ${imgs
+            .map(
+              (src, idx) => `
+            <img src="${resolverRutaImg(src, basePath)}"
+                 alt="${prod.titulo} - vista ${idx + 1}"
+                 class="img-fluid rounded-3 border border-secondary"
+                 style="width:100%; max-height:260px; object-fit:cover;">
+          `
+            )
+            .join("")}
+        </div>
+      `
+      : "";
+
+    const badgeHtml = prod.badge
+      ? `<span class="badge ${prod.badgeClase || "bg-warning text-dark"} fw-bold mb-2">${prod.badge}</span>`
+      : "";
+
+    return `
+      <div class="col-md-6">
+        <div class="card-spec p-4 h-100 d-flex flex-column justify-content-between">
+          <div>
+            ${badgeHtml}
+            <h3 class="h4 fw-bold mb-1">${prod.titulo}</h3>
+            ${prod.subtitulo ? `<p class="text-warning small mb-3">${prod.subtitulo}</p>` : ""}
+            ${galeriaHtml}
+            <p class="text-light opacity-75">${prod.descripcion || ""}</p>
+            ${specsHtml ? `<ul class="small mb-4">${specsHtml}</ul>` : ""}
+          </div>
+          <div class="pt-2">
+            <a href="${urlWhatsApp(prod.whatsappTexto)}" target="_blank" class="btn btn-warning fw-bold w-100">
+              Consultar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function configurarProteccionCarga() {
+    document.querySelectorAll(".btn-agregar-ficha").forEach((enlace) => {
+      enlace.addEventListener("click", function (e) {
+        if (sessionStorage.getItem("revalo_auth") === "ok") return;
+        e.preventDefault();
+        const ingreso = prompt("Ingresá la clave para agregar o modificar fichas:");
+        if (ingreso === CLAVE_CARGA) {
+          sessionStorage.setItem("revalo_auth", "ok");
+          window.location.href = this.href;
+        } else if (ingreso !== null) {
+          alert("Clave incorrecta.");
+        }
+      });
+    });
+  }
+
+  function initCatalogo() {
+    configurarProteccionCarga();
+
+    const contenedor = document.getElementById("catalogo-dinamico");
+    if (!contenedor || typeof REVALO_CATALOGO === "undefined") return;
+
+    const linea = contenedor.dataset.linea;
+    const basePath = contenedor.dataset.base || "../";
+
+    const items = linea
+      ? REVALO_CATALOGO.filter((p) => p.linea === linea)
+      : REVALO_CATALOGO;
+
+    if (!items.length) {
+      contenedor.innerHTML = `<div class="col-12"><p class="text-muted">No hay fichas cargadas en esta línea todavía.</p></div>`;
+      return;
+    }
+
+    contenedor.innerHTML = items.map((p) => renderizarFicha(p, basePath)).join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", initCatalogo);
+})();
