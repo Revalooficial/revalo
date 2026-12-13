@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargar / Administrar Fichas | REVALO</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0d0f12; color: #f8fafc; font-family: 'Segoe UI', sans-serif; }
+        .card-spec { background: #16191f; border: 1px solid #262b34; border-radius: 14px; }
+        .form-control, .form-select { background: #0d0f12; color: #f8fafc; border-color: #262b34; }
+        .form-control:focus, .form-select:focus { background: #0d0f12; color: #fff; border-color: #f59e0b; box-shadow: none; }
+        .item-ficha { background: #0d0f12; border: 1px solid #262b34; border-radius: 10px; }
+        pre { background: #090b0d; color: #10b981; padding: 14px; border-radius: 10px; max-height: 260px; overflow: auto; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de bloqueo si no ingresó la clave -->
+    <div id="bloqueo-acceso" class="container py-5" style="max-width: 460px; display: none;">
+        <div class="card-spec p-4 text-center">
+            <h1 class="h4 fw-bold text-warning mb-2">Acceso Restringido · REVALO</h1>
+            <p class="text-muted small mb-4">Ingresá la clave de edición para cargar o dar de baja fichas de producto.</p>
+            <form id="form-clave" class="d-flex flex-column gap-3">
+                <input id="input-clave" type="password" class="form-control text-center" placeholder="Clave de acceso" required>
+                <button type="submit" class="btn btn-warning fw-bold">Ingresar al panel</button>
+            </form>
+            <div id="error-clave" class="text-danger small mt-2" style="display: none;">Clave incorrecta. Intentá nuevamente.</div>
+            <a href="./" class="btn btn-link text-muted btn-sm mt-3 text-decoration-none">&larr; Volver al Portal REVALO</a>
+        </div>
+    </div>
+
+    <!-- Panel principal de carga y baja -->
+    <div id="panel-carga" class="container py-5" style="display: none;">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+            <a href="./" class="btn btn-outline-warning">&larr; Volver al Portal REVALO</a>
+            <button id="btn-bloquear" type="button" class="btn btn-outline-secondary btn-sm">Bloquear sesión</button>
+        </div>
+
+        <h1 class="h2 fw-bold mb-2">Administrar Fichas de Producto</h1>
+        <p class="text-muted mb-4">Agregá o eliminá fichas, descargá <code>productos.js</code> actualizado y reemplazá el archivo en tu carpeta <code>js/</code>.</p>
+
+        <div class="row g-4">
+            <!-- Columna izquierda: formulario de alta -->
+            <div class="col-lg-6">
+                <form id="form-ficha" class="card-spec p-4 d-flex flex-column gap-3">
+                    <h2 class="h6 fw-bold text-warning mb-0">Nueva ficha</h2>
+                    <div>
+                        <label class="form-label small fw-bold">Línea de producto</label>
+                        <select id="f-linea" class="form-select">
+                            <option value="lumenex-colgantes">Lumenex Colgante</option>
+                            <option value="lumenex-aura">Lumenex Aura</option>
+                            <option value="revalo-magna">REVALO MAGNA</option>
+                            <option value="repisas-modulares">Repisas Modulares</option>
+                            <option value="sistema-constructivo">Sistema Constructivo</option>
+                        </select>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold">Badge / Etiqueta</label>
+                            <input id="f-badge" type="text" class="form-control" placeholder="Ej: NUEVO MODELO">
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold">Color de etiqueta</label>
+                            <select id="f-badge-clase" class="form-select">
+                                <option value="bg-warning text-dark">Ámbar</option>
+                                <option value="bg-success">Verde</option>
+                                <option value="bg-info text-dark">Celeste</option>
+                                <option value="bg-danger">Rojo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label small fw-bold">Título del producto / ficha *</label>
+                        <input id="f-titulo" type="text" class="form-control" required placeholder="Ej: LX-50-AIR-HALO Ámbar">
+                    </div>
+                    <div>
+                        <label class="form-label small fw-bold">Subtítulo</label>
+                        <input id="f-subtitulo" type="text" class="form-control" placeholder="Ej: Luminaria modular suspendida">
+                    </div>
+                    <div>
+                        <label class="form-label small fw-bold">Descripción *</label>
+                        <textarea id="f-descripcion" rows="3" class="form-control" required placeholder="Descripción general del producto..."></textarea>
+                    </div>
+                    <div>
+                        <label class="form-label small fw-bold">Imágenes (rutas relativas separadas por coma)</label>
+                        <input id="f-imagenes" type="text" class="form-control" placeholder="img/cuadro-luz-infinita.png">
+                    </div>
+                    <div>
+                        <label class="form-label small fw-bold">Especificaciones técnicas (una por línea: <code>Característica: Valor</code>)</label>
+                        <textarea id="f-specs" rows="4" class="form-control" placeholder="Dimensiones: 50 x 50 x 5 cm&#10;Material: Polímero técnico reciclado&#10;Alimentación: 220V"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-warning fw-bold">Agregar a la lista y generar productos.js</button>
+                </form>
+            </div>
+
+            <!-- Columna derecha: listado para dar de baja, vista previa y código -->
+            <div class="col-lg-6 d-flex flex-column gap-4">
+                <div class="card-spec p-4">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                        <h2 class="h6 fw-bold text-warning mb-0">Fichas cargadas (<span id="contador-fichas">0</span>)</h2>
+                        <select id="filtro-linea-lista" class="form-select form-select-sm" style="max-width: 210px;">
+                            <option value="">Todas las líneas</option>
+                            <option value="lumenex-colgantes">Lumenex Colgante</option>
+                            <option value="lumenex-aura">Lumenex Aura</option>
+                            <option value="revalo-magna">REVALO MAGNA</option>
+                            <option value="repisas-modulares">Repisas Modulares</option>
+                            <option value="sistema-constructivo">Sistema Constructivo</option>
+                        </select>
+                    </div>
+                    <div id="lista-fichas" class="d-flex flex-column gap-2" style="max-height: 260px; overflow-y: auto;"></div>
+                </div>
+
+                <div class="card-spec p-4">
+                    <h2 class="h6 fw-bold text-warning mb-3">Vista previa del nuevo producto</h2>
+                    <div id="preview-ficha" class="row"></div>
+                </div>
+
+                <div class="card-spec p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h2 class="h6 fw-bold text-success mb-0">Código generado (<code>js/productos.js</code>)</h2>
+                        <button id="btn-descargar" type="button" class="btn btn-sm btn-success fw-bold">Descargar productos.js</button>
+                    </div>
+                    <pre id="salida-js"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/productos.js"></script>
+    <script>
+        (function () {
+            const CLAVE_CARGA = "revalo2026";
+            const NOMBRES_LINEA = {
+                "lumenex-colgantes": "Lumenex Colgante",
+                "lumenex-aura": "Lumenex Aura",
+                "revalo-magna": "REVALO MAGNA",
+                "repisas-modulares": "Repisas Modulares",
+                "sistema-constructivo": "Sistema Constructivo"
+            };
+
+            const bloqueoDiv = document.getElementById("bloqueo-acceso");
+            const panelDiv = document.getElementById("panel-carga");
+            const formClave = document.getElementById("form-clave");
+            const inputClave = document.getElementById("input-clave");
+            const errorClave = document.getElementById("error-clave");
+            const btnBloquear = document.getElementById("btn-bloquear");
+
+            function actualizarEstadoAcceso() {
+                const autorizado = sessionStorage.getItem("revalo_auth") === "ok";
+                bloqueoDiv.style.display = autorizado ? "none" : "block";
+                panelDiv.style.display = autorizado ? "block" : "none";
+                if (!autorizado) {
+                    setTimeout(() => inputClave.focus(), 50);
+                }
+            }
+
+            formClave.addEventListener("submit", function (e) {
+                e.preventDefault();
+                if (inputClave.value === CLAVE_CARGA) {
+                    sessionStorage.setItem("revalo_auth", "ok");
+                    errorClave.style.display = "none";
+                    inputClave.value = "";
+                    actualizarEstadoAcceso();
+                } else {
+                    errorClave.style.display = "block";
+                    inputClave.select();
+                }
+            });
+
+            btnBloquear.addEventListener("click", function () {
+                sessionStorage.removeItem("revalo_auth");
+                actualizarEstadoAcceso();
+            });
+
+            actualizarEstadoAcceso();
+
+            const listaActual = typeof REVALO_CATALOGO !== "undefined" ? [...REVALO_CATALOGO] : [];
+            const salidaPre = document.getElementById("salida-js");
+            const previewDiv = document.getElementById("preview-ficha");
+            const listaFichasDiv = document.getElementById("lista-fichas");
+            const contadorFichas = document.getElementById("contador-fichas");
+            const filtroLineaLista = document.getElementById("filtro-linea-lista");
+
+            function normalizarRutaImg(ruta) {
+                let limpia = (ruta || "").trim().replace(/\\/g, "/");
+                if (/^[a-zA-Z]:\//.test(limpia)) {
+                    const idxImg = limpia.toLowerCase().lastIndexOf("/img/");
+                    if (idxImg !== -1) {
+                        limpia = limpia.slice(idxImg + 1);
+                    }
+                }
+                return limpia.replace(/^\.\//, "").replace(/^\/+/, "");
+            }
+
+            function construirObjeto() {
+                const titulo = document.getElementById("f-titulo").value.trim();
+                const idBase = (titulo || "nuevo-producto")
+                    .toLowerCase()
+                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                    .replace(/[^a-z0-9]+/g, "-")
+                    .replace(/^-|-$/g, "");
+
+                const imagenes = document.getElementById("f-imagenes").value
+                    .split(",")
+                    .map(normalizarRutaImg)
+                    .filter(Boolean);
+
+                const especificaciones = document.getElementById("f-specs").value
+                    .split("\n")
+                    .map(line => {
+                        const idx = line.indexOf(":");
+                        if (idx === -1) return null;
+                        return { clave: line.slice(0, idx).trim(), valor: line.slice(idx + 1).trim() };
+                    })
+                    .filter(item => item && item.clave && item.valor);
+
+                return {
+                    id: idBase + "-" + Date.now().toString().slice(-4),
+                    linea: document.getElementById("f-linea").value,
+                    badge: document.getElementById("f-badge").value.trim(),
+                    badgeClase: document.getElementById("f-badge-clase").value,
+                    titulo,
+                    subtitulo: document.getElementById("f-subtitulo").value.trim(),
+                    descripcion: document.getElementById("f-descripcion").value.trim(),
+                    imagenes,
+                    especificaciones,
+                    whatsappTexto: `Hola REVALO, quisiera consultar por ${titulo || "este producto"}`
+                };
+            }
+
+            function renderizarListadoBaja() {
+                const lineaFiltro = filtroLineaLista.value;
+                const visibles = listaActual
+                    .map((item, idx) => ({ item, idx }))
+                    .filter(({ item }) => !lineaFiltro || item.linea === lineaFiltro);
+
+                contadorFichas.textContent = String(listaActual.length);
+
+                if (!visibles.length) {
+                    listaFichasDiv.innerHTML = `<p class="text-muted small mb-0">No hay fichas en esta selección.</p>`;
+                    return;
+                }
+
+                listaFichasDiv.innerHTML = visibles.map(({ item, idx }) => `
+                    <div class="item-ficha p-2 px-3 d-flex justify-content-between align-items-center gap-2">
+                        <div class="text-truncate">
+                            <span class="badge bg-secondary me-2">${NOMBRES_LINEA[item.linea] || item.linea}</span>
+                            <strong class="small">${item.titulo || "(Sin título)"}</strong>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-eliminar-ficha flex-shrink-0" data-index="${idx}">
+                            Eliminar
+                        </button>
+                    </div>
+                `).join("");
+
+                listaFichasDiv.querySelectorAll(".btn-eliminar-ficha").forEach(btn => {
+                    btn.addEventListener("click", function () {
+                        const indice = Number(this.dataset.index);
+                        const objetivo = listaActual[indice];
+                        if (!objetivo) return;
+                        const ok = confirm(`¿Dar de baja "${objetivo.titulo || objetivo.id}"? Recordá luego descargar productos.js y reemplazarlo.`);
+                        if (!ok) return;
+                        listaActual.splice(indice, 1);
+                        actualizarTodo();
+                    });
+                });
+            }
+
+            function actualizarVistaPrevia() {
+                const obj = construirObjeto();
+                const imgsHtml = obj.imagenes.map(src => `<img src="./${src}" class="img-fluid rounded mb-2" style="max-height:160px;object-fit:cover;">`).join("");
+                const specsHtml = obj.especificaciones.map(s => `<li><strong>${s.clave}:</strong> ${s.valor}</li>`).join("");
+                previewDiv.innerHTML = `
+                    <div class="col-12">
+                        <div class="card-spec p-3">
+                            ${obj.badge ? `<span class="badge ${obj.badgeClase} mb-2">${obj.badge}</span>` : ""}
+                            <h3 class="h5 fw-bold">${obj.titulo || "Título del producto"}</h3>
+                            ${obj.subtitulo ? `<p class="text-warning small">${obj.subtitulo}</p>` : ""}
+                            ${imgsHtml}
+                            <p class="small text-light opacity-75">${obj.descripcion || "Descripción del producto..."}</p>
+                            ${specsHtml ? `<ul class="small mb-0">${specsHtml}</ul>` : ""}
+                        </div>
+                    </div>
+                `;
+            }
+
+            function actualizarCodigo() {
+                salidaPre.textContent = "const REVALO_CATALOGO = " + JSON.stringify(listaActual, null, 2) + ";";
+            }
+
+            function actualizarTodo() {
+                renderizarListadoBaja();
+                actualizarVistaPrevia();
+                actualizarCodigo();
+            }
+
+            document.querySelectorAll("#form-ficha input, #form-ficha textarea, #form-ficha select").forEach(el => {
+                el.addEventListener("input", actualizarVistaPrevia);
+                el.addEventListener("change", actualizarVistaPrevia);
+            });
+
+            filtroLineaLista.addEventListener("change", renderizarListadoBaja);
+
+            document.getElementById("form-ficha").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const nuevo = construirObjeto();
+                if (!nuevo.titulo || !nuevo.descripcion) return;
+                listaActual.push(nuevo);
+                this.reset();
+                actualizarTodo();
+            });
+
+            document.getElementById("btn-descargar").addEventListener("click", function () {
+                const contenido = "const REVALO_CATALOGO = " + JSON.stringify(listaActual, null, 2) + ";\n";
+                const blob = new Blob([contenido], { type: "application/javascript;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "productos.js";
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+
+            actualizarTodo();
+        })();
+    </script>
+</body>
+</html>
