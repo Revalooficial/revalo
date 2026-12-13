@@ -3,74 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LUMENEX Colgante | Iluminación Inteligente - REVALO</title>
+    <title>Lumenex Colgante | REVALO</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body { background-color: #0d0f12; color: #f8fafc; font-family: 'Segoe UI', sans-serif; }
-        .card-spec { background: #16191f; border: 1px solid #262b34; border-radius: 14px; overflow: hidden; }
+        .card-spec { background: #16191f; border: 1px solid #262b34; border-radius: 14px; }
         .accent-amber { color: #f59e0b; }
-        .gallery-img { width: 100%; height: 240px; object-fit: cover; }
+        .accent-green { color: #10b981; }
     </style>
 </head>
 <body>
     <div class="container py-5">
         <a href="../" class="btn btn-outline-warning mb-4">&larr; Volver al Portal REVALO</a>
-        <h1 class="display-5 fw-bold mb-2">LUMENEX <span class="accent-amber">Iluminación Inteligente</span></h1>
-        <p class="lead text-light opacity-75 mb-2">Luminarias flotantes modulares de 50x50x5 cm con tensores de acero inoxidable invisibles</p>
-        <p class="text-warning fw-semibold mb-5">Edición limitada y exclusiva: últimas 20 unidades disponibles.</p>
 
-        <!-- Catálogo Visual de Modelos -->
-        <div class="row g-4 mb-5">
-            <div class="col-md-6">
-                <div class="card-spec h-100">
-                    <img src="../img/lumenex-air-calido.jpg" alt="LX-50-AIR-HALO Cálida" class="gallery-img">
-                    <div class="p-4">
-                        <span class="badge bg-warning text-dark mb-2">LÍNEA LUMENEX AIR</span>
-                        <h3 class="h5 fw-bold">LX-50-AIR-HALO (Luz Cálida + Panal Blanco)</h3>
-                        <p class="text-muted small mb-0">Marco cuadrado negro con difusor hexagonal blanco uniforme y perímetro de luz cálida, ideal para comedores y livings.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card-spec h-100">
-                    <img src="../img/lumenex-halo-negro.jpg" alt="LX-50-AIR-HALO Negra" class="gallery-img">
-                    <div class="p-4">
-                        <span class="badge bg-warning text-dark mb-2">LÍNEA LUMENEX AIR</span>
-                        <h3 class="h5 fw-bold">LX-50-AIR-HALO (Panal Negro)</h3>
-                        <p class="text-muted small mb-0">Estética arquitectónica de alto contraste con marco cuadrado negro, fondo de panel de abejas negro y halo perimetral cálido.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card-spec h-100">
-                    <img src="../img/lumenex-air-frio.jpg" alt="LX-50-AIR-HALO Fría" class="gallery-img">
-                    <div class="p-4">
-                        <span class="badge bg-info text-dark mb-2">LÍNEA LUMENEX AIR</span>
-                        <h3 class="h5 fw-bold">LX-50-AIR-HALO (Luz Fría 6000K)</h3>
-                        <p class="text-muted small mb-0">Marco cuadrado negro con máxima claridad lumínica para espacios de trabajo, cocinas modernas y estudios creativos.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card-spec h-100">
-                    <img src="../img/lumenex-industrial-spot.jpg" alt="LX-50-AIR-SPOT Industrial" class="gallery-img">
-                    <div class="p-4">
-                        <span class="badge bg-danger mb-2">LÍNEA INDUSTRIAL</span>
-                        <h3 class="h5 fw-bold">LX-50-AIR-SPOT (4 Spots Sectorizados)</h3>
-                        <p class="text-muted small mb-0">Diseño robusto con marco negro y 4 spots direccionales integrados de alto rendimiento para oficinas, talleres e industrias.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <h1 class="display-5 fw-bold mb-2">Lumenex <span class="accent-amber">Colgante</span></h1>
+        <p class="lead text-light opacity-75 mb-5">Luminarias suspendidas modulares de edición limitada con estética arquitectónica.</p>
 
-        <!-- Imagen 3 ambientes -->
-        <div class="card-spec p-3 mb-5">
-            <img src="../img/lumenex-3-ambientes.png" alt="Aplicaciones LUMENEX" class="img-fluid rounded">
-        </div>
+        <!-- Fichas dinámicas de Lumenex Colgante -->
+        <div id="catalogo-dinamico" data-linea="lumenex-colgantes" data-base="../" class="row g-4 mb-5"></div>
 
         <div class="text-center my-5">
-            <a href="https://wa.me/5492342491367?text=Hola%20REVALO,%20quisiera%20cotizar%20una%20luminaria%20LUMENEX%20LX-50-AIR-HALO" target="_blank" class="btn btn-success btn-lg fw-bold px-5">Solicitar Cotización por WhatsApp</a>
+            <a href="https://wa.me/5492342491367?text=Hola%20REVALO,%20quisiera%20consultar%20por%20Lumenex%20Colgante" target="_blank" class="btn btn-success btn-lg fw-bold px-5">Consultar por WhatsApp</a>
         </div>
     </div>
+
+    <script src="../js/productos.js"></script>
+    <script src="../js/catalogo.js"></script>
 </body>
 </html>
