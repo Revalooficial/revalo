@@ -15,31 +15,19 @@
 <body>
     <div class="container py-5">
         <a href="../" class="btn btn-outline-warning mb-4">&larr; Volver al Portal REVALO</a>
-        
-        <div class="row align-items-center g-4 mb-5">
-            <div class="col-lg-5">
-                <img src="../img/estanteria-negra.png" alt="Estantería Modular Negra" class="img-fluid rounded-4 border border-secondary shadow">
-            </div>
-            <div class="col-lg-7">
-                <h1 class="display-5 fw-bold mb-2">Repisas <span class="accent-amber">Modulares</span></h1>
-                <p class="lead text-light opacity-75 mb-4">Mobiliario de diseño geométrico y sistemas expansibles fabricados mediante supra-reciclaje.</p>
-                
-                <div class="card-spec p-4 mb-3">
-                    <h3 class="h5 fw-bold accent-amber mb-3">Línea Estantería Mural & Sistemas Flex</h3>
-                    <ul class="mb-0">
-                        <li><strong>Diseño Geométrico:</strong> Marcos de polímero texturado negro con fondo de malla plástica con detalles de polígonos y estantes integrados.</li>
-                        <li><strong>Línea Flex Acordionada:</strong> Estructura plegable de tela plisada con uniones inyectadas recicladas y frentes de madera contrachapada.</li>
-                        <li><strong>Sistema Modular y Opciones:</strong> Versatilidad total para armar curvas y semicírculos. Versión estándar con marcos de plástico en "U" que envuelven el estante (con opción de frente en madera terciada).</li>
-                        <li><strong>Fijación Dual:</strong> Posibilidad de montaje suspendido con cables o mediante sistema tradicional de soportes con tarugos.</li>
-                        <li><strong>Sustentabilidad:</strong> Reducción extrema de huella de carbono y volumen de transporte.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+
+        <h1 class="display-5 fw-bold mb-2">Repisas <span class="accent-amber">Modulares</span></h1>
+        <p class="lead text-light opacity-75 mb-5">Mobiliario de diseño geométrico y sistemas expansibles fabricados mediante supra-reciclaje.</p>
+
+        <!-- Fichas dinámicas de Repisas Modulares -->
+        <div id="catalogo-dinamico" data-linea="repisas-modulares" data-base="../" class="row g-4 mb-5"></div>
 
         <div class="text-center my-5">
             <a href="https://wa.me/5492342491367?text=Hola%20REVALO,%20quisiera%20consultar%20por%20las%20Repisas%20Modulares" target="_blank" class="btn btn-success btn-lg fw-bold px-5">Consultar por WhatsApp</a>
         </div>
     </div>
+
+    <script src="../js/productos.js"></script>
+    <script src="../js/catalogo.js"></script>
 </body>
 </html>
